@@ -1,0 +1,40 @@
+@import "tailwindcss";
+
+:root {
+  --accent-color: #3b82f6; /* default blue */
+}
+
+/* Accent-based components */
+button,
+a,
+input:focus,
+select:focus {
+  border-color: var(--accent-color);
+  color: var(--accent-color);
+}
+
+button:hover {
+  background-color: var(--accent-color);
+  color: white;
+}
+
+/* ✅ Autofill background fix for dark/light mode */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+input:-webkit-autofill:active {
+  -webkit-box-shadow: 0 0 0px 1000px transparent inset !important;
+  -webkit-text-fill-color: white !important;
+  transition: background-color 5000s ease-in-out 0s;
+}
+
+/* ✅ Light mode autofill text color */
+html:not(.dark) input:-webkit-autofill {
+  -webkit-text-fill-color: #000 !important;
+}
+
+/* ✅ Dark mode autofill background + text color */
+html.dark input:-webkit-autofill {
+  -webkit-text-fill-color: #fff !important;
+  -webkit-box-shadow: 0 0 0px 1000px #374151 inset !important; /* gray-700 background */
+}
